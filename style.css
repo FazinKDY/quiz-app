@@ -1,0 +1,121 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: antiquewhite;
+    font-size: 16px;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.quiz-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 25px;
+    background-color: white;
+    border: 2px solid #e41717;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.question {
+    color: #333;
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 25px;
+}
+
+.options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.options button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background-color 0.2s;
+}
+
+.options button:hover:not(:disabled) {
+    background-color: #388e3c;
+}
+
+.options button:disabled {
+    cursor: not-allowed;
+    opacity: 0.85;
+}
+
+.options button.correct {
+    background-color: #198754;
+}
+
+.options button.wrong {
+    background-color: #dc3545;
+}
+
+.nextBtn, 
+.restartBtn {
+    display: block;
+    margin: 20px auto 0;
+    padding: 12px 24px;
+    background-color: #008CBA;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.nextBtn:hover:not(:disabled),
+.restartBtn:hover {
+    background-color: #005f73;
+}
+
+.nextBtn:disabled {
+    background-color: #999;
+    cursor: not-allowed;
+}
+
+#result-screen {
+    text-align: center;
+}
+
+.hidden {
+    display: none;
+}
+
+@media (max-width: 480px) {
+    .options {
+        grid-template-columns: 1fr;
+    }
+
+    .quiz-container {
+        padding: 18px;
+    }
+
+    .question {
+        font-size: 20px;
+    }
+}
